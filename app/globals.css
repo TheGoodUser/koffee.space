@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --manga-paper: #FAFAFA;
+  --manga-newsprint: #F3EFE6;
+  --manga-ink: #111111;
+  --manga-muted: #444444;
+  --manga-red: #E11D48;
+  --manga-yellow: #FACC15;
+  --whatsapp-green: #1F8F4E;
+  --font-manga: "Bangers", "Oswald", sans-serif;
+  --font-sans: "Noto Sans Devanagari", "Atkinson Hyperlegible Next", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--manga-paper);
+    color: var(--manga-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--manga-paper);
+    color: var(--manga-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-manga);
+    letter-spacing: 0.03em;
+    color: var(--manga-ink);
+  }
+}
+
+.halftone-bg {
+  background-color: var(--manga-newsprint);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.manga-panel {
+  background-color: #ffffff;
+  border: 3px solid var(--manga-ink);
+  box-shadow: 6px 6px 0 var(--manga-ink);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.manga-panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--manga-ink);
+}
+
+@layer components {
+.btn-primary,
+.manga-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  background-color: var(--manga-red);
+  color: #ffffff;
+  border: 3px solid var(--manga-ink);
+  box-shadow: 4px 4px 0 var(--manga-ink);
+  font-family: var(--font-manga);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.manga-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--manga-ink);
+}
+
+.manga-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--manga-ink);
+}
+}
+
+.manga-btn-yellow {
+  background-color: var(--manga-yellow);
+  color: var(--manga-ink);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  background-color: var(--whatsapp-green);
+  color: #ffffff;
+  border: 3px solid var(--manga-ink);
+  box-shadow: 4px 4px 0 var(--manga-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.btn-whatsapp:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--manga-ink);
+}
+
+.manga-badge {
+  display: inline-block;
+  background-color: var(--manga-yellow);
+  color: var(--manga-ink);
+  border: 2px solid var(--manga-ink);
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid var(--manga-ink);
+  box-shadow: 5px 5px 0 var(--manga-ink);
+  padding: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

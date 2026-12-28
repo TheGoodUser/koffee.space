@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><style>
+.draw{stroke-dasharray:1;animation:draw 2.4s ease-in-out infinite}
+.blink{animation:blink 1.2s ease-in-out infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 2s ease-in-out infinite}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}
+.flow{stroke-dasharray:3 3;animation:flow .8s linear infinite}
+@keyframes draw{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pop{0%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1)}}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect x="1" y="1" width="62" height="62" rx="14" fill="#FCE7F3" stroke="#111" stroke-width="2"/><g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="flow" d="M32 25v10L22 43M32 35l10 8"/><circle class="pop" cx="32" cy="20" r="5"/><circle class="pop d1" cx="20" cy="45" r="5"/><circle class="pop d2" cx="44" cy="45" r="5"/></g></svg>
