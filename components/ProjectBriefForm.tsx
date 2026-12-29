@@ -100,25 +100,48 @@ export function ProjectBriefForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        setError("EmailJS keys are not configured in .env.local.");
+        setSubmitting(false);
+        return;
+      }
+
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(),
-          contact: contact.trim(),
-          needs,
-          details: details.trim(),
-          budget,
-          timeline,
-          source: source.trim(),
-          referrer: referrer.trim(),
-          companyWebsite: honeypot,
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          template_params: {
+            from_name: name.trim(),
+            contact: contact.trim(),
+            needs: needs.length ? needs.join(", ") : "Not specified",
+            budget,
+            timeline,
+            source: source.trim() || "Not specified",
+            referrer: referrer.trim() || "None",
+            message: [
+              `Name: ${name.trim()}`,
+              `Contact: ${contact.trim()}`,
+              `Needs: ${needs.length ? needs.join(", ") : "Not specified"}`,
+              `Budget: ${budget}`,
+              `Timeline: ${timeline}`,
+              `Found via: ${source.trim() || "Not specified"}`,
+              `Referrer: ${referrer.trim() || "None"}`,
+              `Details:\n${details.trim()}`,
+            ].join("\n\n"),
+            to_email: "hello@koffee.space",
+          },
         }),
       });
 
-      const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again or WhatsApp me.");
+        setError("Could not send right now. Please try again or WhatsApp me.");
         setSubmitting(false);
         return;
       }
