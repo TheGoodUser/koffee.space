@@ -12,19 +12,20 @@ const NEED_OPTIONS = [
   "Not sure",
 ];
 
-const BUDGET_OPTIONS = [
-  "₹1,500 to ₹5,000",
-  "₹5,000 to ₹15,000",
-  "₹15,000 to ₹50,000",
-  "Above ₹50,000",
-  "Not sure yet",
-];
-
 const TIMELINE_OPTIONS = [
   "Within 2 weeks",
   "Within 1 month",
   "1 to 3 months",
   "No fixed date",
+];
+
+const SOURCE_OPTIONS = [
+  "Google Search",
+  "Instagram",
+  "WhatsApp",
+  "YouTube",
+  "LinkedIn",
+  "Friend / Referral",
 ];
 
 export function ProjectBriefForm() {
@@ -45,7 +46,13 @@ export function ProjectBriefForm() {
   const [contact, setContact] = useState("");
   const [needs, setNeeds] = useState<string[]>([]);
   const [details, setDetails] = useState("");
-  const [budget, setBudget] = useState("Not sure yet");
+  const [budgetAmount, setBudgetAmount] = useState(5000);
+  const [budgetNotSure, setBudgetNotSure] = useState(false);
+  const budget = budgetNotSure
+    ? "Not sure yet"
+    : budgetAmount >= 50000
+    ? "₹50,000+"
+    : `₹${budgetAmount.toLocaleString("en-IN")}`;
   const [timeline, setTimeline] = useState("No fixed date");
   const [source, setSource] = useState("");
   const [referrer, setReferrer] = useState("");
@@ -58,16 +65,18 @@ export function ProjectBriefForm() {
     if (estNeed === "Small news website") {
       setNeeds(["Website", "News publishing system"]);
       if (estSize === "Small") {
-        setBudget("₹1,500 to ₹5,000");
+        setBudgetNotSure(false);
+        setBudgetAmount(2000);
       } else {
-        setBudget("Not sure yet");
+        setBudgetNotSure(true);
       }
     } else if (estNeed === "Android app") {
       setNeeds(["Android app"]);
-      setBudget("Not sure yet");
+      setBudgetNotSure(false);
+      setBudgetAmount(5000);
     } else {
       setNeeds(["Not sure"]);
-      setBudget("Not sure yet");
+      setBudgetNotSure(true);
     }
 
     if (estSoon === "Within 2 weeks") setTimeline("Within 2 weeks");
@@ -328,22 +337,40 @@ export function ProjectBriefForm() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="budget" className="block text-base font-medium">
-              5. Rough budget in ₹
-            </label>
-            <select
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="budget" className="block text-base font-medium">
+                5. Rough budget in ₹
+              </label>
+              <span className="font-mono text-sm font-bold text-[var(--manga-red)]">
+                {budget}
+              </span>
+            </div>
+            <input
               id="budget"
               name="budget"
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-              className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-base"
-            >
-              {BUDGET_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
+              type="range"
+              min={1500}
+              max={50000}
+              step={500}
+              disabled={budgetNotSure}
+              value={budgetAmount}
+              onChange={(e) => setBudgetAmount(Number(e.target.value))}
+              className="mt-3 w-full accent-[var(--manga-red)] disabled:opacity-40"
+            />
+            <div className="mt-1 flex justify-between text-xs text-[var(--manga-muted)]">
+              <span>₹1,500</span>
+              <span>₹25,000</span>
+              <span>₹50,000+</span>
+            </div>
+            <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={budgetNotSure}
+                onChange={(e) => setBudgetNotSure(e.target.checked)}
+                className="h-4 w-4 accent-[var(--manga-red)]"
+              />
+              <span>Not sure yet</span>
+            </label>
           </div>
 
           <div>
@@ -366,20 +393,31 @@ export function ProjectBriefForm() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="source" className="block text-base font-medium">
+        <div className="space-y-4">
+          <fieldset>
+            <legend className="text-base font-medium">
               7. How did you find me?
-            </label>
-            <input
-              id="source"
-              name="source"
-              type="text"
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-              className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-base"
-            />
-          </div>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {SOURCE_OPTIONS.map((label) => {
+                const active = source === label;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setSource(active ? "" : label)}
+                    className={`inline-flex min-h-[42px] items-center rounded-lg border-2 border-[var(--manga-ink)] px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-[var(--manga-yellow)] text-[var(--manga-ink)] shadow-[2px_2px_0_#111]"
+                        : "bg-white text-[var(--manga-ink)] hover:bg-[var(--manga-newsprint)]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
           <div>
             <label htmlFor="referrer" className="block text-base font-medium">
