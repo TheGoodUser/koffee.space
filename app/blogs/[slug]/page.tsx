@@ -9,6 +9,9 @@ export const revalidate = 60;
 
 export async function generateStaticParams() {
   const posts = await getAllBlogs();
+  if (posts.length === 0) {
+    return [{ slug: "multi-tenant-news-cms" }];
+  }
   return posts.map((post) => ({ slug: post.slug }));
 }
 
