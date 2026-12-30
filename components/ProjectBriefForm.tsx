@@ -267,71 +267,70 @@ export function ProjectBriefForm() {
           </div>
         )}
 
-        <div>
-          <label htmlFor="name" className="block text-base font-medium">
-            1. Your name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-base"
-          />
-        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label htmlFor="name" className="block text-sm font-medium">
+              1. Your name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3 py-1.5 text-base"
+            />
+          </div>
 
-        <div>
-          <label htmlFor="contact" className="block text-base font-medium">
-            2. Email or WhatsApp number
-          </label>
-          <input
-            id="contact"
-            name="contact"
-            type="text"
-            required
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
-            className="mt-1.5 min-h-[48px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-base"
-          />
+          <div>
+            <label htmlFor="contact" className="block text-sm font-medium">
+              2. Email or WhatsApp number
+            </label>
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              required
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3 py-1.5 text-base"
+            />
+          </div>
         </div>
 
         <fieldset>
-          <legend className="text-base font-medium">3. What do you need?</legend>
-          <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+          <legend className="text-sm font-medium">3. What do you need?</legend>
+          <div className="mt-1.5 flex flex-wrap gap-2">
             {NEED_OPTIONS.map((option) => (
               <label
                 key={option}
-                className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2"
+                className="flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3 py-1.5 text-sm"
               >
                 <input
                   type="checkbox"
                   checked={needs.includes(option)}
                   onChange={() => toggleNeed(option)}
-                  className="h-5 w-5 accent-[var(--accent-green)]"
+                  className="h-4 w-4 accent-[var(--accent-green)]"
                 />
-                <span className="text-base">{option}</span>
+                <span>{option}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
         <div>
-          <label htmlFor="details" className="block text-base font-medium">
-            4. Tell me about it
+          <label htmlFor="details" className="block text-sm font-medium">
+            4. Tell me about it <span className="text-xs text-[var(--text-muted)]">(A few sentences is plenty.)</span>
           </label>
-          <p className="mt-0.5 text-sm text-[var(--text-muted)]">
-            A few sentences is plenty.
-          </p>
           <textarea
             id="details"
             name="details"
-            rows={4}
+            rows={3}
             required
             value={details}
             onChange={(e) => setDetails(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2.5 text-base"
+            className="mt-1 w-full rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3 py-2 text-base"
           />
         </div>
 

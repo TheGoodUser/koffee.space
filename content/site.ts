@@ -22,6 +22,7 @@ export const navLinks = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "Start a project", href: "/start", isPrimary: true },
 ];
@@ -30,6 +31,7 @@ export const footerLinks = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "How I work", href: "/how-i-work" },
   { label: "Privacy", href: "/privacy" },

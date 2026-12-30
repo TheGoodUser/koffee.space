@@ -141,3 +141,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+}

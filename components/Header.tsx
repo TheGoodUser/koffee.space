@@ -32,7 +32,7 @@ export function Header() {
             alt="Koffee Space logo"
             className="h-10 w-10 shrink-0 object-contain"
           />
-          <span className="font-[var(--font-manga)] text-2xl leading-none tracking-wide text-[var(--manga-ink)] sm:text-3xl">
+          <span className="relative top-[2px] font-[var(--font-manga)] text-2xl leading-none tracking-wide text-[var(--manga-ink)] sm:text-3xl">
             {siteConfig.brandName}
           </span>
         </Link>
@@ -90,7 +90,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--manga-paper)] p-6 md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--manga-paper)] p-6 transition-all duration-200 ease-out animate-[fadeIn_180ms_ease-out] md:hidden"
         >
           <div className="flex items-center justify-between border-b-2 border-[var(--manga-ink)] pb-4">
             <span

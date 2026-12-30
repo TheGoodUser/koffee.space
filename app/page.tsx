@@ -117,22 +117,22 @@ export default function HomePage() {
                       aria-hidden="true"
                     >
                       {idx === 0 && (
-                        <img src="/icons/websites.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/websites.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                       {idx === 1 && (
-                        <img src="/icons/android-apps.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/android-apps.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                       {idx === 2 && (
-                        <img src="/icons/news-publishing.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/news-publishing.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                       {idx === 3 && (
-                        <img src="/icons/behind-the-scenes.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/behind-the-scenes.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                       {idx === 4 && (
-                        <img src="/icons/system-planning.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/system-planning.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                       {idx === 5 && (
-                        <img src="/icons/security-care.gif" alt="" className="h-8 w-8 object-contain" />
+                        <img src="/icons/security-care.gif" alt="" className="h-8 w-8 rounded-lg object-contain mix-blend-multiply" />
                       )}
                     </div>
                     <h3 className="text-2xl">{item.title}</h3>
@@ -318,29 +318,26 @@ export default function HomePage() {
             {pricingRows.map((row, idx) => (
               <ScrollReveal key={row.service} delayMs={idx * 70}>
                 <div
-                  className={`manga-panel flex h-full flex-col justify-between p-6 ${
+                  className={`flex h-full flex-col justify-between rounded-xl border-2 border-[var(--manga-ink)] p-6 transition-transform duration-150 hover:-translate-y-1 ${
                     idx === 0 ? "bg-[#FFFBEB]" : "bg-white"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold uppercase text-[var(--manga-muted)]">
-                        0{idx + 1} // PLAN
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--manga-muted)]">
+                        {idx === 0 ? "Most Popular" : `Plan 0${idx + 1}`}
                       </span>
-                      {idx === 0 && (
-                        <span className="border-2 border-[var(--manga-ink)] bg-[var(--manga-red)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
-                          BEST VALUE
-                        </span>
-                      )}
                     </div>
 
-                    <h3 className="mt-2 text-2xl leading-tight">{row.service}</h3>
+                    <h3 className="mt-2 font-sans text-lg font-bold text-[var(--manga-ink)]">
+                      {row.service}
+                    </h3>
 
-                    <p className="mt-4 border-b-2 border-[var(--manga-ink)] pb-4 font-[var(--font-manga)] text-4xl tracking-wide text-[var(--manga-red)]">
+                    <p className="mt-3 font-sans text-2xl font-extrabold text-[var(--manga-ink)]">
                       {row.startingAt}
                     </p>
 
-                    <p className="mt-4 text-sm leading-relaxed text-[var(--manga-muted)]">
+                    <p className="mt-3 border-t border-[var(--border-paper)] pt-3 text-sm leading-relaxed text-[var(--manga-muted)]">
                       {row.included}
                     </p>
                   </div>
@@ -348,9 +345,11 @@ export default function HomePage() {
                   <div className="mt-6">
                     <a
                       href="#contact"
-                      className={`w-full text-center ${
-                        idx === 0 ? "manga-btn" : "manga-btn manga-btn-yellow"
-                      } !min-h-[42px] !text-sm`}
+                      className={`inline-flex min-h-[42px] w-full items-center justify-center rounded-lg border-2 border-[var(--manga-ink)] px-4 text-sm font-bold no-underline transition-colors ${
+                        idx === 0
+                          ? "bg-[var(--manga-red)] text-white hover:opacity-90"
+                          : "bg-[var(--manga-newsprint)] text-[var(--manga-ink)] hover:bg-[var(--manga-yellow)]"
+                      }`}
                     >
                       Get a Quote →
                     </a>
@@ -367,7 +366,7 @@ export default function HomePage() {
         id="contact"
         className="halftone-bg border-t-4 border-[var(--manga-ink)] py-14"
       >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ScrollReveal>
             <span className="manga-badge">FINAL CHAPTER · CONTACT US</span>
             <h2 className="mt-2 text-4xl sm:text-5xl">START A PROJECT</h2>
