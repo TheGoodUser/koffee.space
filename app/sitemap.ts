@@ -1,15 +1,18 @@
-export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
-import { caseStudies, siteConfig } from "@/content/site";
+import { caseStudies } from "@/content/site";
+import { getAllBlogs } from "@/lib/blogs";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = `https://${siteConfig.domain}`;
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = "https://www.koffee.space";
 
   const staticRoutes = [
     "",
     "/work",
     "/services",
     "/pricing",
+    "/blogs",
     "/about",
     "/start",
     "/how-i-work",
@@ -24,5 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...workRoutes];
+  const blogs = await getAllBlogs();
+  const blogRoutes = blogs.map((b) => ({
+    url: `${baseUrl}/blogs/${b.slug}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...workRoutes, ...blogRoutes];
 }
